@@ -1,5 +1,29 @@
-# Terraform state and local Terraform files must never be committed.
+# Terraform local files and state
 **/.terraform/
 **/terraform.tfstate
 **/terraform.tfstate.*
-**/.terraform.lock.hcl
+*.tfvars
+*.tfplan
+
+# Keep .terraform.lock.hcl tracked in Git
+
+# Secrets and local credentials
+.env
+.env.*
+!.env.example
+# Local build artifacts
+*.jar
+*.tar
+
+# Extracted application inspection folders
+/BOOT-INF/
+/inspect-current/
+/inspect-docker-image/
+/inspect-v17/
+/inspect-v18/
+
+# Temporary deployment and Jenkins backups
+*.before-rds
+*.before-db-fix
+jenkins/Jenkinsfile.backup*
+**/inspect-current/

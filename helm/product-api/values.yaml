@@ -1,8 +1,8 @@
 replicaCount: 2
 
 image:
-  repository: product-api
-  tag: local
+  repository: 396288590846.dkr.ecr.ap-south-1.amazonaws.com/product-api
+  tag: "27"
   pullPolicy: IfNotPresent
 
 service:
@@ -17,3 +17,14 @@ resources:
   limits:
     cpu: 500m
     memory: 1Gi
+
+ingress:
+  enabled: true
+  className: alb
+  annotations:
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/healthcheck-path: /health
+    alb.ingress.kubernetes.io/healthcheck-protocol: HTTP
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}]'
+    alb.ingress.kubernetes.io/success-codes: "200"
