@@ -7,6 +7,7 @@ resource "aws_eks_cluster" "main" {
     subnet_ids              = var.subnet_ids
     endpoint_public_access  = true
     endpoint_private_access = true
+    public_access_cidrs     = ["49.37.209.70/32"]
   }
 
   tags = {
@@ -53,4 +54,21 @@ resource "aws_eks_node_group" "main" {
 
 output "node_group_name" {
   value = aws_eks_node_group.main.node_group_name
+}
+
+# ==========================================
+# EKS POD IDENTITY AGENT
+# ==========================================
+
+resource "aws_eks_addon" "pod_identity_agent" {
+  cluster_name = aws_eks_cluster.main.name
+  addon_name   = "eks-pod-identity-agent"
+
+  depends_on = [
+    aws_eks_node_group.main
+  ]
+}
+
+output "pod_identity_agent_id" {
+  value = aws_eks_addon.pod_identity_agent.id
 }
