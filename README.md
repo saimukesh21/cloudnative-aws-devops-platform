@@ -477,3 +477,15 @@ https://github.com/saimukesh21/cloudnative-aws-devops-platform
 The CloudNative Application Delivery Platform demonstrates an end-to-end AWS DevOps workflow integrating Infrastructure as Code, continuous integration, automated testing, container security, container orchestration, database integration, and monitoring.
 
 The project establishes a practical foundation for repeatable application delivery on AWS using Terraform, Jenkins, Docker, Amazon ECR, Amazon EKS, Helm, Amazon RDS, Prometheus, and Grafana.
+## 18. Project Screenshots
+
+The following screenshots provide visual evidence of the deployed platform and its CI/CD, infrastructure, and monitoring components.
+
+| Component | Evidence |
+|---|---|
+| Jenkins CI/CD Pipeline | [View Jenkins Build Success](docs/screenshots/jenkins-build-success.png) |
+| Amazon EKS Deployment | [View EKS Deployment](docs/screenshots/eks-deployment-success.png) |
+| Amazon RDS Database | [View RDS Configuration](docs/screenshots/aws-rds-database.png) |
+| Grafana Monitoring | [View Grafana Dashboard](docs/screenshots/grafana-monitoring.png) |
+| SonarQube Code Quality | [View Quality Gate](docs/screenshots/sonarqube-quality-gate.png) |
+| Amazon ECR Container Image | [View ECR Image](docs/screenshots/aws-ecr-image.png) |
