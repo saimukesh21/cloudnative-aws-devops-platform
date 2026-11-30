@@ -13,8 +13,8 @@ COPY application/src ./src
 # Make Maven wrapper executable
 RUN chmod +x mvnw
 
-# Build application and run tests
-RUN ./mvnw clean package
+# Package application (unit tests run in Jenkins pipeline)
+RUN ./mvnw -B -ntp -DskipTests package
 
 # Stage 2: Run the application
 FROM eclipse-temurin:17-jre-jammy AS runtime
