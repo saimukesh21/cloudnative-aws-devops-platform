@@ -23,6 +23,9 @@ spec:
         - name: product-api
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
+          envFrom:
+            - secretRef:
+                name: product-db-secret
 
           ports:
             - containerPort: {{ .Values.service.targetPort }}

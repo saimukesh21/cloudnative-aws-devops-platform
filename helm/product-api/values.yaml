@@ -1,8 +1,8 @@
 replicaCount: 2
 
 image:
-  repository: product-api
-  tag: local
+  repository: 396288590846.dkr.ecr.ap-south-1.amazonaws.com/product-api
+  tag: "27"
   pullPolicy: IfNotPresent
 
 service:
@@ -19,7 +19,7 @@ resources:
     memory: 1Gi
 
 ingress:
-  enabled: false
+  enabled: true
   className: alb
   annotations:
     alb.ingress.kubernetes.io/scheme: internet-facing

@@ -115,6 +115,61 @@ docker logout 396288590846.dkr.ecr.ap-south-1.amazonaws.com
                 }
             }
         }
+        stage('Deploy to EKS') {
+            steps {
+                withCredentials([usernamePassword(
+                    credentialsId: 'aws-jenkins-credentials',
+                    usernameVariable: 'AWS_ACCESS_KEY_ID',
+                    passwordVariable: 'AWS_SECRET_ACCESS_KEY'
+                )]) {
+                    withEnv([
+                        'AWS_DEFAULT_REGION=ap-south-1',
+                        'AWS_REGION=ap-south-1',
+                        'AWS_EC2_METADATA_DISABLED=true'
+                    ]) {
+                        script {
+                            try {
+                                bat '''
+@echo off
+set "KUBECONFIG=%TEMP%\\jenkins-eks-%BUILD_NUMBER%.yaml"
+set "PATH=C:\\Program Files\\Amazon\\AWSCLIV2;%PATH%"
+
+echo ===== UPDATE EKS KUBECONFIG =====
+"C:/Program Files/Amazon/AWSCLIV2/aws.exe" eks update-kubeconfig --name cloudnative-eks --region ap-south-1 --kubeconfig "%KUBECONFIG%"
+if errorlevel 1 exit /b 1
+
+echo ===== VERIFY KUBERNETES ACCESS =====
+"C:/Users/acer/AppData/Local/Programs/DockerDesktop/resources/bin/kubectl.exe" auth can-i get deployments -n default
+if errorlevel 1 exit /b 1
+
+"C:/Users/acer/AppData/Local/Programs/DockerDesktop/resources/bin/kubectl.exe" get deployment product-api -n default
+if errorlevel 1 exit /b 1
+
+echo ===== DEPLOY BUILD %BUILD_NUMBER% TO EKS =====
+"C:/Users/acer/AppData/Local/Microsoft/WinGet/Packages/Helm.Helm_Microsoft.Winget.Source_8wekyb3d8bbwe/windows-amd64/helm.exe" upgrade product-api helm\\product-api --namespace default --reuse-values --set image.repository=396288590846.dkr.ecr.ap-south-1.amazonaws.com/product-api --set image.tag=%BUILD_NUMBER% --wait --timeout 5m
+if errorlevel 1 exit /b 1
+
+echo ===== VERIFY DEPLOYMENT ROLLOUT =====
+"C:/Users/acer/AppData/Local/Programs/DockerDesktop/resources/bin/kubectl.exe" rollout status deployment/product-api -n default --timeout=300s
+if errorlevel 1 exit /b 1
+
+echo ===== VERIFY DEPLOYED IMAGE =====
+"C:/Users/acer/AppData/Local/Programs/DockerDesktop/resources/bin/kubectl.exe" get deployment product-api -n default -o jsonpath="{.spec.template.spec.containers[0].image}"
+if errorlevel 1 exit /b 1
+echo.
+'''
+                            } finally {
+                                bat '''
+@echo off
+if exist "%TEMP%\\jenkins-eks-%BUILD_NUMBER%.yaml" del /f /q "%TEMP%\\jenkins-eks-%BUILD_NUMBER%.yaml"
+'''
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
         stage('Docker Verify') {
             steps {
                 bat 'docker images product-api'
